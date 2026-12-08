@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternMatch AI — Campus Internship Matching &amp; Career Tracker</title>
+  <meta
+    name="description"
+    content="InternMatch AI helps college students discover high-fit campus internships with an explainable multi-factor matching engine, skill-gap simulator, AI pitch generator, and application tracker."
+  />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button type="button" class="brand-btn" data-nav="discover" aria-label="Go to InternMatch AI home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">InternMatch <span class="brand-accent">AI</span></span>
+            <span class="brand-tag">Campus Vertical</span>
+          </span>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-tab active" data-nav="discover">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span>Discover</span>
+          </button>
+          <button type="button" class="nav-tab" data-nav="events">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Events</span>
+            <span class="nav-badge" id="nav-events-count">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-nav="feed">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            <span>Feed</span>
+          </button>
+          <button type="button" class="nav-tab" data-nav="tracker">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Tracker</span>
+            <span class="nav-badge" id="nav-tracker-count">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-nav="insights">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            <span>Skill Insights</span>
+          </button>
+          <button type="button" class="nav-tab" data-nav="profile">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Campus Profile</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+            <svg id="theme-icon-sun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="theme-icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" id="reset-demo-btn" class="btn btn-ghost btn-sm" title="Restore sample campus profile and demo applications">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content container">
+      <!-- Campus Hero & Live KPI Strip -->
+      <section class="hero-banner" aria-label="Student match overview">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="pill-badge">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Explainable Campus Internship Matching
+            </div>
+            <h1>Find internships calibrated to your <span class="text-gradient">campus skills &amp; schedule</span></h1>
+            <p class="hero-subtitle">
+              Real-time weighted matching across skills, academic track, work mode, and batch eligibility — with transparent score breakdowns, skill-gap simulation, and one-click application tracking.
+            </p>
+          </div>
+
+          <div class="student-card-mini" id="student-summary-pill">
+            <div class="student-avatar" id="mini-avatar">AS</div>
+            <div class="student-meta">
+              <div class="student-name" id="mini-name">Aarav Sharma</div>
+              <div class="student-sub" id="mini-sub">B.Tech CSE · Class of 2027 · CGPA 8.4</div>
+              <div class="student-skills-count" id="mini-skills">7 skills active</div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-nav="profile">Edit Profile</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <button type="button" class="kpi-card kpi-clickable" id="kpi-top-matches-btn" title="Filter to 75%+ matches">
+            <span class="kpi-label">Strong Matches (75%+)</span>
+            <span class="kpi-value" id="kpi-top-matches">0</span>
+            <span class="kpi-hint">Click to filter 75%+</span>
+          </button>
+          <div class="kpi-card">
+            <span class="kpi-label">Avg Match Score</span>
+            <span class="kpi-value" id="kpi-avg-score">0%</span>
+            <span class="kpi-hint">Across campus roles</span>
+          </div>
+          <button type="button" class="kpi-card kpi-clickable" id="kpi-bookmarks-btn" title="Show bookmarked internships">
+            <span class="kpi-label">Bookmarked Roles</span>
+            <span class="kpi-value" id="kpi-bookmarks">0</span>
+            <span class="kpi-hint">Click to view saved</span>
+          </button>
+          <button type="button" class="kpi-card kpi-clickable" data-nav="tracker" title="Open Application Tracker">
+            <span class="kpi-label">Tracked Applications</span>
+            <span class="kpi-value" id="kpi-applications">0</span>
+            <span class="kpi-hint">Open pipeline tracker</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 1: DISCOVER & MATCH -->
+      <section id="view-discover" class="view-section active" aria-labelledby="discover-heading">
+        <div class="section-header-row">
+          <div>
+            <h2 id="discover-heading">Campus Internship Matches</h2>
+            <p class="section-desc">Ranked dynamically by your weighted Campus Profile score.</p>
+          </div>
+          <div class="results-pill" id="results-count">Showing 0 roles</div>
+        </div>
+
+        <!-- Search + Quick Track Pills -->
+        <div class="controls-panel">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="search"
+                id="search-input"
+                class="form-input search-input"
+                placeholder="Search by role, company, skill (e.g. React, Python, PPO), or city..."
+                aria-label="Search internships"
+              />
+              <button type="button" id="clear-search-btn" class="clear-input-btn hidden" aria-label="Clear search">&times;</button>
+            </div>
+            <button type="button" id="toggle-filters-btn" class="btn btn-secondary mobile-only-btn" aria-expanded="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filters
+            </button>
+          </div>
+
+          <div class="track-pills" id="track-pills" role="group" aria-label="Filter by role track"></div>
+
+          <div class="filter-bar" id="filter-bar">
+            <div class="filter-group">
+              <label for="filter-mode">Work Mode</label>
+              <select id="filter-mode" class="form-select">
+                <option value="All">All Modes</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-min-match">Min Match</label>
+              <select id="filter-min-match" class="form-select">
+                <option value="0">Any Score</option>
+                <option value="60">60%+ Match</option>
+                <option value="75">75%+ Strong Fit</option>
+                <option value="85">85%+ Top Fit</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-stipend">Min Stipend</label>
+              <select id="filter-stipend" class="form-select">
+                <option value="0">Any Stipend</option>
+                <option value="15000">₹15,000+/mo</option>
+                <option value="25000">₹25,000+/mo</option>
+                <option value="35000">₹35,000+/mo</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sort-by">Sort By</label>
+              <select id="sort-by" class="form-select">
+                <option value="match">Best Match %</option>
+                <option value="stipend">Highest Stipend</option>
+                <option value="deadline">Nearest Deadline</option>
+                <option value="newest">Recently Posted</option>
+              </select>
+            </div>
+
+            <div class="filter-toggles">
+              <label class="toggle-chip">
+                <input type="checkbox" id="filter-ppo" />
+                <span>PPO Available</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="filter-bookmarked" />
+                <span>Bookmarked Only</span>
+              </label>
+              <button type="button" id="clear-filters-btn" class="btn btn-ghost btn-sm">Clear All</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="internship-grid" class="internship-grid"></div>
+
+        <div id="discover-empty" class="empty-state hidden">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>No matching internships found</h3>
+          <p>Try widening your search query, lowering the minimum match threshold, or clearing active filters.</p>
+          <button type="button" id="empty-reset-filters" class="btn btn-primary">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- VIEW 1B: HACKATHONS & TECH EVENTS -->
+      <section id="view-events" class="view-section" aria-labelledby="events-heading">
+        <div class="section-header-row">
+          <div>
+            <h2 id="events-heading">Campus Hackathons &amp; Tech Events</h2>
+            <p class="section-desc">Discover hackathons, summits, workshops, and coding contests ranked by your Campus Profile skill fit.</p>
+          </div>
+          <div class="results-pill" id="events-results-count">Showing 0 events</div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="search"
+                id="events-search-input"
+                class="form-input search-input"
+                placeholder="Search hackathons, workshops, organizers, skills, or city..."
+                aria-label="Search hackathons and tech events"
+              />
+              <button type="button" id="events-clear-search-btn" class="clear-input-btn hidden" aria-label="Clear events search">&times;</button>
+            </div>
+            <button type="button" id="events-toggle-filters-btn" class="btn btn-secondary mobile-only-btn" aria-expanded="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filters
+            </button>
+          </div>
+
+          <div class="track-pills" id="event-type-pills" role="group" aria-label="Filter by event type"></div>
+
+          <div class="filter-bar events-filter-bar" id="events-filter-bar">
+            <div class="filter-group">
+              <label for="events-filter-mode">Format</label>
+              <select id="events-filter-mode" class="form-select">
+                <option value="All">All Formats</option>
+                <option value="Online">Online</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="In-Person">In-Person</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="events-sort-by">Sort By</label>
+              <select id="events-sort-by" class="form-select">
+                <option value="fit">Best Skill Fit %</option>
+                <option value="deadline">Nearest Reg. Deadline</option>
+                <option value="type">Event Type</option>
+              </select>
+            </div>
+
+            <div class="filter-toggles">
+              <label class="toggle-chip">
+                <input type="checkbox" id="events-filter-ppi" />
+                <span>PPI / Internship Track</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="events-filter-saved" />
+                <span>My Saved &amp; Registered</span>
+              </label>
+              <button type="button" id="events-clear-filters-btn" class="btn btn-ghost btn-sm">Clear All</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="events-grid" class="internship-grid"></div>
+
+        <div id="events-empty" class="empty-state hidden">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>No matching hackathons or events found</h3>
+          <p>Try clearing your event filters or switching back to all formats.</p>
+          <button type="button" id="events-empty-reset-btn" class="btn btn-primary">Reset Event Filters</button>
+        </div>
+      </section>
+
+      <!-- VIEW 1C: INSTAGRAM-STYLE CAMPUS FEED -->
+      <section id="view-feed" class="view-section" aria-labelledby="feed-heading">
+        <div class="section-header-row">
+          <div>
+            <h2 id="feed-heading">Campus Feed &amp; Builders</h2>
+            <p class="section-desc">Follow campus peers, share project demos or hackathon wins, like &amp; comment, and boost posts with free campus credits.</p>
+          </div>
+          <div class="section-actions">
+            <div class="credits-pill" title="Free Campus Credits for boosting posts">
+              ⚡ <strong id="feed-credits-val">10</strong> Free Credits
+            </div>
+            <button type="button" id="open-create-post-btn" class="btn btn-primary btn-sm">+ Create Post</button>
+          </div>
+        </div>
+
+        <!-- Stories Strip -->
+        <div class="stories-strip" id="feed-stories-strip" aria-label="Campus creator stories"></div>
+
+        <div class="feed-layout">
+          <div class="feed-main-col">
+            <div class="controls-panel tracker-controls">
+              <div class="status-tabs" id="feed-filter-tabs" role="group" aria-label="Filter feed posts">
+                <button type="button" class="pill-btn active" data-feed-filter="all">All Posts</button>
+                <button type="button" class="pill-btn" data-feed-filter="following">Following</button>
+                <button type="button" class="pill-btn" data-feed-filter="saved">Saved</button>
+              </div>
+              <div class="search-input-wrap tracker-search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="feed-search" class="form-input search-input" placeholder="Search posts, tags, or creators..." aria-label="Search campus feed" />
+              </div>
+            </div>
+
+            <div id="feed-active-creator-bar" class="active-filter-banner hidden">
+              <span id="feed-active-creator-label"></span>
+              <button type="button" id="feed-clear-creator-btn" class="btn btn-ghost btn-xs">Show All Creators</button>
+            </div>
+
+            <div id="feed-posts-list" class="feed-posts-list"></div>
+
+            <div id="feed-empty" class="empty-state hidden">
+              <div class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+              </div>
+              <h3>No posts in this feed view</h3>
+              <p>Follow more campus builders, switch to All Posts, or share your own project update.</p>
+              <button type="button" id="feed-reset-btn" class="btn btn-primary">Show All Posts</button>
+            </div>
+          </div>
+
+          <aside class="feed-side-col">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Campus Builders to Follow</h3>
+                  <p class="panel-sub" id="feed-following-summary">Following 0 builders</p>
+                </div>
+              </div>
+              <div id="feed-creators-list" class="creators-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 2: APPLICATION TRACKER -->
+      <section id="view-tracker" class="view-section" aria-labelledby="tracker-heading">
+        <div class="section-header-row">
+          <div>
+            <h2 id="tracker-heading">Application Pipeline Tracker</h2>
+            <p class="section-desc">Track campus drives, interview dates, tailored pitches, and offer stages — saved automatically in your browser.</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" id="export-csv-btn" class="btn btn-secondary btn-sm">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+            <button type="button" id="open-custom-app-btn" class="btn btn-primary btn-sm">
+              + Log External Role
+            </button>
+          </div>
+        </div>
+
+        <div class="pipeline-stats" id="pipeline-stats"></div>
+
+        <div class="controls-panel tracker-controls">
+          <div class="status-tabs" id="tracker-status-tabs" role="group" aria-label="Filter applications by status"></div>
+          <div class="search-input-wrap tracker-search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="tracker-search" class="form-input search-input" placeholder="Search company, role, or notes..." aria-label="Search tracked applications" />
+          </div>
+        </div>
+
+        <div id="tracker-list" class="tracker-list"></div>
+
+        <div id="tracker-empty" class="empty-state hidden">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>No applications in this stage</h3>
+          <p>Apply to a recommended role from Discover or log an external campus drive application.</p>
+          <button type="button" class="btn btn-primary" data-nav="discover">Browse Internships</button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: SKILL GAP & READINESS INSIGHTS -->
+      <section id="view-insights" class="view-section" aria-labelledby="insights-heading">
+        <div class="section-header-row">
+          <div>
+            <h2 id="insights-heading">Skill Gap Simulator &amp; Campus Readiness</h2>
+            <p class="section-desc">See which missing skills give you the largest real-time match score boost across campus listings.</p>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3>Highest-Impact Missing Skills</h3>
+                <p class="panel-sub">Simulated impact across all active campus roles based on your current profile.</p>
+              </div>
+            </div>
+            <div id="skill-impact-list" class="skill-impact-list"></div>
+          </div>
+
+          <div class="insights-side-col">
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>My Learning Plan</h3>
+                  <p class="panel-sub">Queue skills to learn; mark complete to add directly to your profile.</p>
+                </div>
+              </div>
+              <form id="learning-add-form" class="inline-add-form">
+                <input type="text" id="learning-skill-input" class="form-input" placeholder="Add a skill to learn (e.g. Docker)" list="skill-catalog-datalist" />
+                <button type="submit" class="btn btn-secondary btn-sm">Add</button>
+              </form>
+              <div id="learning-plan-list" class="learning-plan-list"></div>
+            </div>
+
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Campus Readiness Checklist</h3>
+                  <p class="panel-sub" id="readiness-progress-text">0 of 5 completed</p>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="readiness-progress-bar" style="width: 0%"></div>
+              </div>
+              <div id="readiness-checklist" class="readiness-checklist"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: CAMPUS PROFILE -->
+      <section id="view-profile" class="view-section" aria-labelledby="profile-heading">
+        <div class="section-header-row">
+          <div>
+            <h2 id="profile-heading">Student Campus Profile</h2>
+            <p class="section-desc">Every change updates your AI match scores in real time and persists in LocalStorage.</p>
+          </div>
+          <div class="profile-strength-pill">
+            Profile Strength: <strong id="profile-strength-val">90%</strong>
+          </div>
+        </div>
+
+        <form id="profile-form" class="profile-layout" novalidate>
+          <div class="panel-card">
+            <h3>Academic &amp; Campus Details</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" class="form-input" required placeholder="e.g. Aarav Sharma" />
+              </div>
+              <div class="form-field">
+                <label for="prof-college">College / University</label>
+                <input type="text" id="prof-college" class="form-input" required placeholder="e.g. Pune Institute of Technology" />
+              </div>
+              <div class="form-field">
+                <label for="prof-degree">Degree &amp; Branch</label>
+                <input type="text" id="prof-degree" class="form-input" required placeholder="e.g. B.Tech Computer Science" />
+              </div>
+              <div class="form-field">
+                <label for="prof-grad-year">Graduation Year</label>
+                <select id="prof-grad-year" class="form-select">
+                  <option value="2026">2026 Batch</option>
+                  <option value="2027">2027 Batch</option>
+                  <option value="2028">2028 Batch</option>
+                  <option value="2029">2029 Batch</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="prof-cgpa">Current CGPA (0–10)</label>
+                <input type="number" id="prof-cgpa" class="form-input" min="0" max="10" step="0.1" required />
+              </div>
+              <div class="form-field">
+                <label for="prof-city">Campus City</label>
+                <input type="text" id="prof-city" class="form-input" placeholder="e.g. Pune, Bengaluru, Delhi NCR" />
+              </div>
+            </div>
+
+            <h3 class="mt-lg">Internship Preferences</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="prof-mode">Preferred Work Mode</label>
+                <select id="prof-mode" class="form-select">
+                  <option value="Remote">Remote</option>
+                  <option value="Hybrid">Hybrid</option>
+                  <option value="On-site">On-site</option>
+                  <option value="Flexible">Any / Flexible</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="prof-stipend">Minimum Expected Stipend (₹/month)</label>
+                <input type="number" id="prof-stipend" class="form-input" min="0" step="1000" />
+              </div>
+              <div class="form-field">
+                <label for="prof-availability">Availability Window</label>
+                <input type="text" id="prof-availability" class="form-input" placeholder="e.g. May – Jul (8–12 Weeks)" />
+              </div>
+              <div class="form-field">
+                <label for="prof-portfolio">GitHub / Portfolio URL</label>
+                <input type="url" id="prof-portfolio" class="form-input" placeholder="https://github.com/username" />
+              </div>
+            </div>
+
+            <div class="form-field mt-md">
+              <label for="prof-highlight">Top Campus Project / Bio Highlight (used in AI Cover Pitch)</label>
+              <textarea id="prof-highlight" class="form-textarea" rows="3" placeholder="Briefly describe a project, hackathon, or achievement..."></textarea>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Skills &amp; Target Tracks</h3>
+            <p class="panel-sub">Add skills you know. Our matching engine weighs both exact matches and adjacent technologies.</p>
+
+            <div class="form-field mt-sm">
+              <label for="skill-add-input">Add Skill</label>
+              <div class="inline-add-form">
+                <input type="text" id="skill-add-input" class="form-input" placeholder="Type a skill (e.g. TypeScript, Docker, PyTorch)..." list="skill-catalog-datalist" />
+                <button type="button" id="skill-add-btn" class="btn btn-secondary">Add Skill</button>
+              </div>
+            </div>
+
+            <div class="selected-skills-box" id="profile-skills-list" aria-live="polite"></div>
+
+            <div class="quick-skills-wrap">
+              <span class="mini-label">Popular Campus Skills (click to add):</span>
+              <div id="quick-skills-chips" class="chip-row"></div>
+            </div>
+
+            <div class="mt-lg">
+              <span class="mini-label">Preferred Role Tracks:</span>
+              <div id="profile-tracks-chips" class="chip-row mt-xs"></div>
+            </div>
+
+            <div class="profile-form-footer">
+              <button type="submit" class="btn btn-primary">Save &amp; Recalculate Matches</button>
+              <span id="profile-save-status" class="save-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>InternMatch AI</strong> · Campus Vertical · Deterministic Client-Side Matching &amp; LocalStorage Persistence
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-nav="discover">Discover Roles</button>
+          <button type="button" class="footer-link-btn" data-nav="events">Hackathons &amp; Events</button>
+          <button type="button" class="footer-link-btn" data-nav="feed">Campus Feed</button>
+          <button type="button" class="footer-link-btn" data-nav="tracker">Application Tracker</button>
+          <button type="button" class="footer-link-btn" data-nav="insights">Skill Insights</button>
+          <button type="button" class="footer-link-btn" data-nav="profile">Campus Profile</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="mobile-nav-btn active" data-nav="discover">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span>Discover</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="events">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Events</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="feed">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Feed</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="tracker">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Tracker</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="insights">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        <span>Insights</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="profile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Skill Autocomplete Datalist -->
+  <datalist id="skill-catalog-datalist"></datalist>
+
+  <!-- Modal 1: Internship Match Breakdown & Details -->
+  <div id="modal-details" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="details-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="details-company-meta">Company · Track</span>
+          <h3 id="details-modal-title">Role Title</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-details" aria-label="Close details modal">&times;</button>
+      </div>
+      <div class="modal-body" id="details-modal-body"></div>
+      <div class="modal-footer" id="details-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Apply & Tailored AI Pitch -->
+  <div id="modal-apply" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apply-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="apply-company-meta">Quick Campus Apply</span>
+          <h3 id="apply-modal-title">Apply for Role</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-apply" aria-label="Close apply modal">&times;</button>
+      </div>
+      <form id="apply-form">
+        <div class="modal-body">
+          <div class="apply-match-strip" id="apply-match-strip"></div>
+          <div class="form-field mt-md">
+            <div class="label-row">
+              <label for="apply-pitch">AI-Tailored Campus Pitch</label>
+              <div class="inline-btn-group">
+                <button type="button" id="regenerate-pitch-btn" class="btn btn-ghost btn-xs">Regenerate</button>
+                <button type="button" id="copy-pitch-btn" class="btn btn-ghost btn-xs">Copy Pitch</button>
+              </div>
+            </div>
+            <textarea id="apply-pitch" class="form-textarea" rows="5" required></textarea>
+          </div>
+          <div class="form-grid mt-md">
+            <div class="form-field">
+              <label for="apply-portfolio">Portfolio / GitHub Link</label>
+              <input type="url" id="apply-portfolio" class="form-input" placeholder="https://github.com/username" />
+            </div>
+            <div class="form-field">
+              <label for="apply-availability">Availability</label>
+              <input type="text" id="apply-availability" class="form-input" required />
+            </div>
+          </div>
+          <div class="form-field mt-md">
+            <label for="apply-notes">Personal Notes (Optional)</label>
+            <input type="text" id="apply-notes" class="form-input" placeholder="e.g. Referral via placement cell / deadline reminder" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-apply">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit &amp; Track Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Log External Application -->
+  <div id="modal-custom-app" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="custom-app-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Campus &amp; Off-Campus Pipeline</span>
+          <h3 id="custom-app-title">Log External Application</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-custom-app" aria-label="Close log application modal">&times;</button>
+      </div>
+      <form id="custom-app-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="custom-company">Company Name</label>
+              <input type="text" id="custom-company" class="form-input" required placeholder="e.g. Razorpay" />
+            </div>
+            <div class="form-field">
+              <label for="custom-role">Internship Role</label>
+              <input type="text" id="custom-role" class="form-input" required placeholder="e.g. Backend Engineering Intern" />
+            </div>
+            <div class="form-field">
+              <label for="custom-location">Location</label>
+              <input type="text" id="custom-location" class="form-input" placeholder="e.g. Bengaluru / Remote" />
+            </div>
+            <div class="form-field">
+              <label for="custom-mode">Work Mode</label>
+              <select id="custom-mode" class="form-select">
+                <option value="Hybrid">Hybrid</option>
+                <option value="Remote">Remote</option>
+                <option value="On-site">On-site</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="custom-stipend">Stipend (₹/month)</label>
+              <input type="number" id="custom-stipend" class="form-input" min="0" step="1000" value="25000" />
+            </div>
+            <div class="form-field">
+              <label for="custom-status">Current Stage</label>
+              <select id="custom-status" class="form-select">
+                <option value="Applied">Applied</option>
+                <option value="Saved">Saved</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field mt-md">
+            <label for="custom-notes">Notes / Interview Link</label>
+            <textarea id="custom-notes" class="form-textarea" rows="2" placeholder="e.g. Applied through campus placement portal"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-custom-app">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add to Tracker</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Hackathon / Event Details & RSVP -->
+  <div id="modal-event-details" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="event-details-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="event-details-meta">Organizer · Event Type</span>
+          <h3 id="event-details-title">Event Title</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-event-details" aria-label="Close event details modal">&times;</button>
+      </div>
+      <div class="modal-body" id="event-details-body"></div>
+      <div class="modal-footer" id="event-details-footer"></div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Create Campus Feed Post -->
+  <div id="modal-create-post" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="create-post-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Campus Feed</span>
+          <h3 id="create-post-title">Share a Post</h3>
+        </div>
+        <button type="button" class="icon-btn modal-close" data-close-modal="modal-create-post" aria-label="Close create post modal">&times;</button>
+      </div>
+      <form id="create-post-form">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="post-tag">Post Category</label>
+              <select id="post-tag" class="form-select">
+                <option value="Project Ship">Project Ship</option>
+                <option value="Hackathon Win">Hackathon Win</option>
+                <option value="Internship Update">Internship Update</option>
+                <option value="Study Resource">Study Resource</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="post-theme">Card Visual Theme</label>
+              <select id="post-theme" class="form-select">
+                <option value="linear-gradient(135deg, #4f46e5, #0ea5e9)">Indigo &amp; Sky</option>
+                <option value="linear-gradient(135deg, #ec4899, #8b5cf6)">Rose &amp; Violet</option>
+                <option value="linear-gradient(135deg, #059669, #0ea5e9)">Emerald &amp; Teal</option>
+                <option value="linear-gradient(135deg, #f59e0b, #ef4444)">Amber &amp; Coral</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field mt-md">
+            <label for="post-banner-title">Showcase Headline (shown on visual card)</label>
+            <input type="text" id="post-banner-title" class="form-input" required placeholder="e.g. Shipped AI Campus Study Planner v2" />
+          </div>
+
+          <div class="form-field mt-md">
+            <label for="post-caption">Caption / Story</label>
+            <textarea id="post-caption" class="form-textarea" rows="3" required placeholder="Share what you built, learned, or achieved on campus..."></textarea>
+          </div>
+
+          <div class="form-grid mt-md">
+            <div class="form-field">
+              <label for="post-link">GitHub / Demo Link (Optional)</label>
+              <input type="url" id="post-link" class="form-input" placeholder="https://github.com/..." />
+            </div>
+            <div class="form-field">
+              <label for="post-image-file">Upload Photo / Screenshot (Optional)</label>
+              <input type="file" id="post-image-file" class="form-input" accept="image/*" />
+            </div>
+          </div>
+
+          <label class="toggle-chip mt-md">
+            <input type="checkbox" id="post-boost-check" />
+            <span>Boost this post to Featured (uses 2 Free Credits)</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-create-post">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (ordered, zero external dependencies) -->
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/storage.js"></script>
+  <script defer src="assets/js/matcher.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>
